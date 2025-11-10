@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block style %}
+<style>
+.signup-container {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.signup-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 40px 0;
+}
+
+.signup-header h2 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 1.8em;
+}
+
+.signup-header p {
+    color: #7f8c8d;
+    font-size: 1.1em;
+}
+
+.signup-form {
+    padding: 0 40px 40px;
+}
+
+.field-error {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card signup-container">
+    <div class="signup-header">
+        <h2>Создать аккаунт</h2>
+        <p>Зарегистрируйте новую учетную запись</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('signup') }}" class="signup-form">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="form-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-group">
+            <label class="form-label">Ваше имя</label>
+            <input type="text" class="form-input {% if request.method == 'POST' and not request.form.get('name') %}error{% endif %}" 
+                   name="name" placeholder="Введите ваше имя" 
+                   value="{{ request.form.name if request.form }}">
+            {% if request.method == 'POST' and not request.form.get('name') %}
+            <span class="field-error">Поле обязательно для заполнения</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Email адрес</label>
+            <input type="email" class="form-input {% if request.method == 'POST' and not request.form.get('email') %}error{% endif %}" 
+                   name="email" placeholder="your@email.com" 
+                   value="{{ request.form.email if request.form }}">
+            {% if request.method == 'POST' and not request.form.get('email') %}
+            <span class="field-error">Поле обязательно для заполнения</span>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Пароль</label>
+            <input type="password" class="form-input {% if request.method == 'POST' and not request.form.get('password') %}error{% endif %}" 
+                   name="password" placeholder="Создайте надежный пароль">
+            {% if request.method == 'POST' and not request.form.get('password') %}
+            <span class="field-error">Поле обязательно для заполнения</span>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Зарегистрироваться
+        </button>
+    </form>
+
+    <div style="padding: 0 40px 40px;">
+        <p class="text-center mb-20">Уже есть аккаунт?</p>
+        <a href="{{ url_for('login_form') }}" class="btn btn-outline" style="width: 100%;">
+            Войти в систему
+        </a>
+    </div>
+</div>
+{% endblock %}
